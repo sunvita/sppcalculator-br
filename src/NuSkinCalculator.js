@@ -4,7 +4,6 @@ const NuSkinCalculator = () => {
   const [status, setStatus] = useState('BA');
   const [myDCSv, setMyDCSv] = useState('');
   const [pracSv, setPracSv] = useState('');
-  const [gsv, setGsv] = useState('');
   const [totalGSV, setTotalGSV] = useState(0);
   const [sellingBonus, setSellingBonus] = useState({ percentage: 0, amount: 0, sales: 0 });
   const [referringBonus, setReferringBonus] = useState({ percentage: 0, amount: 0, sales: 0 });
@@ -88,9 +87,8 @@ const NuSkinCalculator = () => {
     const marketConfig = marketConfigs[marketSelection];
     const myDCSvValue = parseFloat(myDCSv) || 0;
     const pracSvValue = parseFloat(pracSv) || 0;
-    const gsvValue = parseFloat(gsv) || 0;
 
-    const calculatedTotalGSV = status === 'BR+' && gsvValue > 0 ? gsvValue : myDCSvValue + pracSvValue;
+    const calculatedTotalGSV = myDCSvValue + pracSvValue;
     setTotalGSV(calculatedTotalGSV);
 
     // Inverse multiplier (revenue conversion factor)
@@ -118,11 +116,10 @@ const NuSkinCalculator = () => {
     setFinalAmount((sellingBonusAmount + referringBonusAmount + buildingBonusAmount) * marketConfig.exchangeRate);
     setCurrency(marketConfig.currency);
     setExchangeRate(marketConfig.exchangeRate);
-  }, [myDCSv, pracSv, gsv, status, marketSelection, marketConfigs]);
+  }, [myDCSv, pracSv, status, marketSelection, marketConfigs]);
 
   const handleStatusChange = (newStatus) => {
     setStatus(newStatus);
-    if (newStatus === 'BA') setGsv('');
   };
 
   const handleAdminClick = () => {
@@ -354,8 +351,9 @@ const NuSkinCalculator = () => {
             Brand Affiliate (BA)
           </button>
           <button 
-            className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${status === 'BR+' ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-gray-700 border border-gray-300 hover:bg-blue-50'}`}
-            onClick={() => handleStatusChange('BR+')}
+            className="flex-1 py-2 px-4 rounded-lg font-medium border border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed"
+            disabled
+            title="BR+ status is not available"
           >
             Brand Representative+ (BR+)
           </button>
@@ -404,34 +402,13 @@ const NuSkinCalculator = () => {
               )}
             </div>
           </div>
-          <div className={`mb-6 p-3 rounded-lg border shadow-sm ${status === 'BR+' ? 'bg-white border-blue-200' : 'bg-gray-100 border-gray-300 opacity-75'}`}>
-            <div>
-              <label className="block text-gray-700 font-semibold mb-1">Your Group Sales Volume (GSV):</label>
-              <input 
-                type="number" 
-                className={`w-full border rounded-lg p-2 bg-white shadow-sm focus:outline-none transition-all duration-200 ${status === 'BR+' ? 'border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500' : 'border-gray-200 bg-gray-50 cursor-not-allowed'}`} 
-                placeholder="Ex: 1000" 
-                value={gsv}
-                onChange={(e) => setGsv(e.target.value)}
-                disabled={status !== 'BR+'}
-              />
-            </div>
-            <div className="mt-2 flex items-center justify-end">
-              {status === 'BR+' && totalGSV >= 2000 && (
-                <span className="text-xs text-blue-700 mr-2">
-                  Building Bonus Rate: {calculateBuildingBonusPercentage(totalGSV)}%
-                </span>
-              )}
-              <span className="text-lg font-bold text-blue-700">{formatNumber(totalGSV, 0)} GSV</span>
-            </div>
-          </div>
 
           <div className="mb-4">
             <div className="bg-white p-3 rounded-lg border border-blue-200 shadow-sm mb-3">
               <h3 className="text-base font-bold text-gray-800 mb-2">
                 Bonus Calculation Results <span className="text-xs font-normal text-gray-600">(excl. Leading Bonus)</span>
               </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 <div className="bg-blue-50 p-2 rounded-lg">
                   <span className="block text-gray-600 text-sm font-bold">Selling Bonus:</span>
                   <span className="block text-lg font-bold text-blue-700">{currencySymbols[currency]}{formatNumber(sellingBonus.amount * exchangeRate, currency === 'KRW' || currency === 'JPY' || currency === 'HUF' || currency === 'ISK' ? 0 : 2)}</span>
@@ -446,40 +423,27 @@ const NuSkinCalculator = () => {
                     {referringBonus.percentage}% of Estimated Sales: {currencySymbols[currency]}{formatNumber(referringBonus.sales * exchangeRate, 0)}
                   </span>
                 </div>
-                <div className={`p-2 rounded-lg ${status === 'BR+' ? 'bg-blue-50' : 'bg-gray-100 opacity-75'}`}>
-                  <span className={`block text-gray-600 text-sm ${status === 'BR+' ? 'font-bold' : ''}`}>
-                    Building Bonus:
-                  </span>
-                  <span className="block text-lg font-bold text-blue-700">
-                    {currencySymbols[currency]}{formatNumber(buildingBonus.amount * exchangeRate, currency === 'KRW' || currency === 'JPY' || currency === 'HUF' || currency === 'ISK' ? 0 : 2)}
-                  </span>
-                  <span className={`block text-xs text-gray-600 mt-1 ${status === 'BR+' ? '' : 'opacity-50'}`}>
-                    {status === 'BR+' ? `${buildingBonus.percentage}% of CSV on ${formatNumber(totalGSV, 0)} GSV` : `0% of CSV on ${formatNumber(totalGSV, 0)} GSV`}
-                  </span>
-                </div>
-                <div className={marketConfigs[marketSelection].showRetailBonus ? "bg-blue-50 p-2 rounded-lg" : "bg-gray-100 p-2 rounded-lg opacity-75"}>
-                  <span className={`block text-gray-600 text-sm ${marketConfigs[marketSelection].showRetailBonus ? "font-bold" : "font-normal"}`}>Retail Bonus Potential:</span>
-                  {marketConfigs[marketSelection].showRetailBonus ? (
-                    <div className="space-y-1 mt-1">
-                      <div className="text-xs text-gray-600">
-                        <span className="text-sm font-bold text-blue-700">
-                          {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15 * 0.2, 2)}
-                        </span>
-                        {' = 20% of Estimated 15% Retail Sales of DC-SV (Avg.) '}
-                        {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15, 2)}
+                {marketConfigs[marketSelection].showRetailBonus ? (
+                  <div className="bg-blue-50 p-2 rounded-lg">
+                    <span className="block text-gray-600 text-sm font-bold">Retail Bonus Potential:</span>
+                    <span className="block text-lg font-bold text-blue-700">
+                      {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15 * 0.2, 2)}
+                    </span>
+                    <div className="text-xs text-gray-600 mt-1 space-y-1">
+                      <div>
+                        <span className="font-medium">20% of Estimated 15% Retail Sales of DC-SV (Avg.):</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15 * 0.2, 2)}
                       </div>
-                      <div className="text-xs text-gray-600">
-                        <span className="text-sm font-bold text-blue-700">
-                          {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 1.0 * 0.2, 2)}
-                        </span>
-                        {' = 20% of Estimated 100% Retail Sales of DC-SV (90 Percentile) '}
-                        {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 1.0, 2)}
+                      <div>
+                        <span className="font-medium">20% of Estimated 100% Retail Sales of DC-SV (90%tile):</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 1.0 * 0.2, 2)}
                       </div>
                     </div>
-                  ) : (
-                    <span className="text-lg font-bold text-blue-700">{currencySymbols[currency]}0</span>
-                  )}
-                </div>
+                  </div>
+                ) : (
+                  <div className="bg-gray-50 p-2 rounded-lg border border-dashed border-gray-300">
+                    <span className="block text-gray-400 text-sm font-medium">Retail Bonus</span>
+                    <span className="block text-sm text-gray-400 mt-1">Not available</span>
+                  </div>
+                )}
               </div>
             </div>
 
