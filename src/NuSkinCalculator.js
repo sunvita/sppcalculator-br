@@ -2,9 +2,8 @@ import React, { useState, useEffect } from 'react';
 
 const NuSkinCalculator = () => {
   const [status, setStatus] = useState('BA');
-  const [myDCSv, setMyDCSv] = useState('');
-  const [pracSv, setPracSv] = useState('');
-  const [totalGSV, setTotalGSV] = useState(0);
+  const [myDCSv, setMyDCSv] = useState('0');
+  const [pracSv, setPracSv] = useState('0');
   const [sellingBonus, setSellingBonus] = useState({ percentage: 0, amount: 0, sales: 0 });
   const [referringBonus, setReferringBonus] = useState({ percentage: 0, amount: 0, sales: 0 });
   const [buildingBonus, setBuildingBonus] = useState({ percentage: 0, amount: 0 });
@@ -88,9 +87,6 @@ const NuSkinCalculator = () => {
     const myDCSvValue = parseFloat(myDCSv) || 0;
     const pracSvValue = parseFloat(pracSv) || 0;
 
-    const calculatedTotalGSV = myDCSvValue + pracSvValue;
-    setTotalGSV(calculatedTotalGSV);
-
     // Inverse multiplier (revenue conversion factor)
     const revenueMultiplier = 1 / marketConfig.multiplier;
 
@@ -105,8 +101,8 @@ const NuSkinCalculator = () => {
     let buildingBonusPercentage = 0;
     let buildingBonusAmount = 0;
     if (status === 'BR+' && myDCSvValue >= 250) {
-      buildingBonusPercentage = calculateBuildingBonusPercentage(calculatedTotalGSV);
-      buildingBonusAmount = calculatedTotalGSV * (buildingBonusPercentage / 100) * (marketConfig.csvSvPercentage / 100);
+      buildingBonusPercentage = calculateBuildingBonusPercentage(myDCSvValue + pracSvValue);
+      buildingBonusAmount = (myDCSvValue + pracSvValue) * (buildingBonusPercentage / 100) * (marketConfig.csvSvPercentage / 100);
     }
 
     setSellingBonus({ percentage: sellingBonusPercentage, amount: sellingBonusAmount, sales: sellingSales });
@@ -434,7 +430,7 @@ const NuSkinCalculator = () => {
                         <span className="font-medium">20% of Estimated 15% Retail Sales of DC-SV(Avg.):</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15 * 0.2, 2)}
                       </div>
                       <div>
-                        <span className="font-medium">90%tile:</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 1.0 * 0.2, 2)}
+                        <span className="font-medium">20% of Estimated 100% Retail Sales of DC-SV(90 Percentile):</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 1.0 * 0.2, 2)}
                       </div>
                     </div>
                   </div>
