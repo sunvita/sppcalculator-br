@@ -81,6 +81,11 @@ const NuSkinCalculator = () => {
 
   const showRetailBonus = true; // Removed unused setter
 
+  const volumeOptions = [];
+  for (let i = 0; i <= 2000; i += 250) {
+    volumeOptions.push(i);
+  }
+
   useEffect(() => {
     const marketConfig = marketConfigs[marketSelection];
     const myDCSvValue = parseFloat(myDCSv) || 0;
@@ -364,13 +369,17 @@ const NuSkinCalculator = () => {
           <div className="grid grid-cols-1 gap-3 mb-3">
             <div>
               <label className="block text-gray-700 font-semibold mb-1">Your Direct Customer Sales Volume (DC-SV):</label>
-              <input 
-                type="number" 
-                className="w-full border border-gray-300 rounded-lg p-2 bg-white shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-200" 
-                placeholder="Ex: 500" 
+              <select 
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 value={myDCSv}
                 onChange={(e) => setMyDCSv(e.target.value)}
-              />
+              >
+                {volumeOptions.map((value) => (
+                  <option key={`dcsv-${value}`} value={value}>
+                    {value === 0 ? '0' : value.toLocaleString()}
+                  </option>
+                ))}
+              </select>
               {parseFloat(myDCSv) > 0 && (
                 <div className="mt-1 text-xs text-blue-700">
                   Selling Bonus Rate: {calculateSellingBonusPercentage(myDCSv)}%
@@ -378,14 +387,18 @@ const NuSkinCalculator = () => {
               )}
             </div>
             <div>
-              <label className="block text-gray-700 font-semibold mb-1">Your Personally Referred Affiliate's Customer Sales Volume (PRAC-SV):</label>
-              <input 
-                type="number" 
-                className="w-full border border-gray-300 rounded-lg p-2 bg-white shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-200" 
-                placeholder="Ex: 1500" 
+              <label className="block text-gray-700 font-semibold mb-1 mt-4">Your Personally Referred Affiliate's Customer Sales Volume (PRAC-SV):</label>
+              <select 
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 value={pracSv}
                 onChange={(e) => setPracSv(e.target.value)}
-              />
+              >
+                {volumeOptions.map((value) => (
+                  <option key={`pracsv-${value}`} value={value}>
+                    {value === 0 ? '0' : value.toLocaleString()}
+                  </option>
+                ))}
+              </select>
               {parseFloat(myDCSv) > 0 && parseFloat(pracSv) > 0 && (
                 <div className="mt-1 text-xs text-blue-700">
                   Referring Bonus Rate: {calculateReferringBonusPercentage(myDCSv)}%
