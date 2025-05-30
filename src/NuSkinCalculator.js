@@ -431,10 +431,10 @@ const NuSkinCalculator = () => {
                     </span>
                     <div className="text-xs text-gray-600 mt-1 space-y-1">
                       <div>
-                        <span className="font-medium">20% of Estimated 15% Retail Sales of DC-SV (Avg.):</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15 * 0.2, 2)}
+                        <span className="font-medium">20% of Estimated 15% Retail Sales of DC-SV(Avg.):</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15 * 0.2, 2)}
                       </div>
                       <div>
-                        <span className="font-medium">20% of Estimated 100% Retail Sales of DC-SV (90%tile):</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 1.0 * 0.2, 2)}
+                        <span className="font-medium">90%tile:</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 1.0 * 0.2, 2)}
                       </div>
                     </div>
                   </div>
