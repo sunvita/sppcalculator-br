@@ -1,43 +1,41 @@
 import React, { useState, useEffect } from 'react';
 
 const NuSkinCalculator = () => {
-  const [status, setStatus] = useState('BA');
   const [myDCSv, setMyDCSv] = useState('');
   const [pracSv, setPracSv] = useState('');
   const [totalGSV, setTotalGSV] = useState(0);
   const [sellingBonus, setSellingBonus] = useState({ percentage: 0, amount: 0, sales: 0 });
   const [referringBonus, setReferringBonus] = useState({ percentage: 0, amount: 0, sales: 0 });
-  const [finalAmount, setFinalAmount] = useState(0);
   const [currency, setCurrency] = useState('USD');
   const [exchangeRate, setExchangeRate] = useState(1);
   const [marketSelection, setMarketSelection] = useState('USA');
-  const [marketConfigs, setMarketConfigs] = useState({
-    'USA': { multiplier: 0.70, csvSvPercentage: 110, currency: 'USD', exchangeRate: 1.00, showRetailBonus: true },
-    'Canada': { multiplier: 0.75, csvSvPercentage: 100, currency: 'CAD', exchangeRate: 1.36, showRetailBonus: true },
-    'Korea': { multiplier: 0.95, csvSvPercentage: 85, currency: 'KRW', exchangeRate: 1350.00, showRetailBonus: true },
-    'EU&A': { multiplier: 0.8, csvSvPercentage: 100, currency: 'EUR', exchangeRate: 0.92, showRetailBonus: true },
-    'Pacific': { multiplier: 0.95, csvSvPercentage: 85, currency: 'AUD', exchangeRate: 1.52, showRetailBonus: true },
-    'Philippines': { multiplier: 0.8, csvSvPercentage: 95, currency: 'PHP', exchangeRate: 58.50, showRetailBonus: true },
-    'HKMC': { multiplier: 0.7, csvSvPercentage: 100, currency: 'HKD', exchangeRate: 7.82, showRetailBonus: true },
-    'Taiwan': { multiplier: 0.75, csvSvPercentage: 105, currency: 'TWD', exchangeRate: 32.15, showRetailBonus: true },
-    'SEA ex. PH': { multiplier: 0.85, csvSvPercentage: 95, currency: 'USD', exchangeRate: 1.00, showRetailBonus: true },
-    'Japan': { multiplier: 1.0, csvSvPercentage: 85, currency: 'JPY', exchangeRate: 150.00, showRetailBonus: true },
-    'EU&A - UK': { multiplier: 0.8, csvSvPercentage: 100, currency: 'GBP', exchangeRate: 0.78, showRetailBonus: true },
-    'EU&A - Czech Republic': { multiplier: 0.8, csvSvPercentage: 100, currency: 'CZK', exchangeRate: 23.50, showRetailBonus: true },
-    'EU&A - Poland': { multiplier: 0.8, csvSvPercentage: 100, currency: 'PLN', exchangeRate: 4.00, showRetailBonus: true },
-    'EU&A - Switzerland': { multiplier: 0.8, csvSvPercentage: 100, currency: 'CHF', exchangeRate: 0.88, showRetailBonus: true },
-    'EU&A - Norway': { multiplier: 0.8, csvSvPercentage: 100, currency: 'NOK', exchangeRate: 10.80, showRetailBonus: true },
-    'EU&A - Hungary': { multiplier: 0.8, csvSvPercentage: 100, currency: 'HUF', exchangeRate: 370.00, showRetailBonus: true },
-    'EU&A - Sweden': { multiplier: 0.8, csvSvPercentage: 100, currency: 'SEK', exchangeRate: 10.50, showRetailBonus: true },
-    'EU&A - Romania': { multiplier: 0.8, csvSvPercentage: 100, currency: 'RON', exchangeRate: 4.60, showRetailBonus: true },
-    'EU&A - South Africa': { multiplier: 0.8, csvSvPercentage: 100, currency: 'ZAR', exchangeRate: 18.00, showRetailBonus: true },
-    'EU&A - Denmark': { multiplier: 0.8, csvSvPercentage: 100, currency: 'DKK', exchangeRate: 6.90, showRetailBonus: true },
-    'EU&A - Iceland': { multiplier: 0.8, csvSvPercentage: 100, currency: 'ISK', exchangeRate: 138.00, showRetailBonus: true },
-    'LATAM - Mexico': { multiplier: 0.85, csvSvPercentage: 85, currency: 'MXN', exchangeRate: 19.50, showRetailBonus: true },
-    'LATAM - Colombia': { multiplier: 0.90, csvSvPercentage: 75, currency: 'COP', exchangeRate: 4200.00, showRetailBonus: true },
-    'LATAM - Argentina': { multiplier: 0.85, csvSvPercentage: 60, currency: 'ARS', exchangeRate: 980.00, showRetailBonus: true },
-    'LATAM - Chile': { multiplier: 0.90, csvSvPercentage: 90, currency: 'CLP', exchangeRate: 940.00, showRetailBonus: true },
-    'LATAM - Peru': { multiplier: 0.85, csvSvPercentage: 90, currency: 'PEN', exchangeRate: 3.80, showRetailBonus: true }
+  const [marketConfigs] = useState({
+    'USA': { multiplier: 0.70, csvSvPercentage: 110, currency: 'USD', exchangeRate: 1.00 },
+    'Canada': { multiplier: 0.75, csvSvPercentage: 100, currency: 'CAD', exchangeRate: 1.36 },
+    'Korea': { multiplier: 0.95, csvSvPercentage: 85, currency: 'KRW', exchangeRate: 1350.00 },
+    'EU&A': { multiplier: 0.8, csvSvPercentage: 100, currency: 'EUR', exchangeRate: 0.92 },
+    'Pacific': { multiplier: 0.95, csvSvPercentage: 85, currency: 'AUD', exchangeRate: 1.52 },
+    'Philippines': { multiplier: 0.8, csvSvPercentage: 95, currency: 'PHP', exchangeRate: 58.50 },
+    'HKMC': { multiplier: 0.7, csvSvPercentage: 100, currency: 'HKD', exchangeRate: 7.82 },
+    'Taiwan': { multiplier: 0.75, csvSvPercentage: 105, currency: 'TWD', exchangeRate: 32.15 },
+    'SEA ex. PH': { multiplier: 0.85, csvSvPercentage: 95, currency: 'USD', exchangeRate: 1.00 },
+    'Japan': { multiplier: 1.0, csvSvPercentage: 85, currency: 'JPY', exchangeRate: 150.00 },
+    'EU&A - UK': { multiplier: 0.8, csvSvPercentage: 100, currency: 'GBP', exchangeRate: 0.78 },
+    'EU&A - Czech Republic': { multiplier: 0.8, csvSvPercentage: 100, currency: 'CZK', exchangeRate: 23.50 },
+    'EU&A - Poland': { multiplier: 0.8, csvSvPercentage: 100, currency: 'PLN', exchangeRate: 4.00 },
+    'EU&A - Switzerland': { multiplier: 0.8, csvSvPercentage: 100, currency: 'CHF', exchangeRate: 0.88 },
+    'EU&A - Norway': { multiplier: 0.8, csvSvPercentage: 100, currency: 'NOK', exchangeRate: 10.80 },
+    'EU&A - Hungary': { multiplier: 0.8, csvSvPercentage: 100, currency: 'HUF', exchangeRate: 370.00 },
+    'EU&A - Sweden': { multiplier: 0.8, csvSvPercentage: 100, currency: 'SEK', exchangeRate: 10.50 },
+    'EU&A - Romania': { multiplier: 0.8, csvSvPercentage: 100, currency: 'RON', exchangeRate: 4.60 },
+    'EU&A - South Africa': { multiplier: 0.8, csvSvPercentage: 100, currency: 'ZAR', exchangeRate: 18.00 },
+    'EU&A - Denmark': { multiplier: 0.8, csvSvPercentage: 100, currency: 'DKK', exchangeRate: 6.90 },
+    'EU&A - Iceland': { multiplier: 0.8, csvSvPercentage: 100, currency: 'ISK', exchangeRate: 138.00 },
+    'LATAM - Mexico': { multiplier: 0.85, csvSvPercentage: 85, currency: 'MXN', exchangeRate: 19.50 },
+    'LATAM - Colombia': { multiplier: 0.90, csvSvPercentage: 75, currency: 'COP', exchangeRate: 4200.00 },
+    'LATAM - Argentina': { multiplier: 0.85, csvSvPercentage: 60, currency: 'ARS', exchangeRate: 980.00 },
+    'LATAM - Chile': { multiplier: 0.90, csvSvPercentage: 90, currency: 'CLP', exchangeRate: 940.00 },
+    'LATAM - Peru': { multiplier: 0.85, csvSvPercentage: 90, currency: 'PEN', exchangeRate: 3.80 }
   });
 
   const currencySymbols = {
@@ -49,18 +47,16 @@ const NuSkinCalculator = () => {
   const calculateSellingBonusPercentage = (dcsv) => {
     const dcsvValue = parseFloat(dcsv) || 0;
     if (dcsvValue >= 10000) return 20;
-    if (dcsvValue >= 2500) return 12;
-    if (dcsvValue >= 500) return 8;
-    return 4;
+    if (dcsvValue >= 5000) return 15;
+    if (dcsvValue >= 2000) return 10;
+    if (dcsvValue >= 1000) return 5;
+    return 0;
   };
 
   const calculateReferringBonusPercentage = (dcsv) => {
     const dcsvValue = parseFloat(dcsv) || 0;
-    if (dcsvValue < 250) return 0;
-    if (dcsvValue >= 10000) return 24;
-    if (dcsvValue >= 2500) return 16;
-    if (dcsvValue >= 500) return 12;
-    return 4;
+    if (dcsvValue >= 1000) return 5;
+    return 2;
   };
 
   const volumeOptions = [];
@@ -72,26 +68,25 @@ const NuSkinCalculator = () => {
     const marketConfig = marketConfigs[marketSelection];
     const myDCSvValue = parseFloat(myDCSv) || 0;
     const pracSvValue = parseFloat(pracSv) || 0;
-
     const calculatedTotalGSV = myDCSvValue + pracSvValue;
+    
     setTotalGSV(calculatedTotalGSV);
 
-    // Inverse multiplier (revenue conversion factor)
-    const revenueMultiplier = 1 / marketConfig.multiplier;
-
-    const sellingBonusPercentage = calculateSellingBonusPercentage(myDCSv);
+    // Calculate selling bonus
+    const sellingBonusPercentage = calculateSellingBonusPercentage(myDCSvValue);
+    const revenueMultiplier = marketConfig.multiplier;
     const sellingSales = myDCSvValue * revenueMultiplier;
     const sellingBonusAmount = sellingSales * (sellingBonusPercentage / 100);
 
-    const referringBonusPercentage = calculateReferringBonusPercentage(myDCSv);
+    // Calculate referring bonus
+    const referringBonusPercentage = calculateReferringBonusPercentage(myDCSvValue);
     const referringSales = pracSvValue * revenueMultiplier;
     const referringBonusAmount = referringSales * (referringBonusPercentage / 100);
 
     setSellingBonus({ percentage: sellingBonusPercentage, amount: sellingBonusAmount, sales: sellingSales });
     setReferringBonus({ percentage: referringBonusPercentage, amount: referringBonusAmount, sales: referringSales });
     
-    // Remove building bonus from final amount calculation
-    setFinalAmount((sellingBonusAmount + referringBonusAmount) * marketConfig.exchangeRate);
+    // Set currency and exchange rate
     setCurrency(marketConfig.currency);
     setExchangeRate(marketConfig.exchangeRate);
   }, [myDCSv, pracSv, marketSelection, marketConfigs]);
@@ -126,23 +121,6 @@ const NuSkinCalculator = () => {
                 </option>
               ))}
             </select>
-          </div>
-
-          {/* Status Selection */}
-          <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
-            <div className="flex space-x-4">
-              <button
-                className={`flex-1 py-2 px-4 rounded-md text-center ${
-                  status === 'BA'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
-                }`}
-                onClick={() => setStatus('BA')}
-              >
-                BA
-              </button>
-            </div>
           </div>
 
           {/* Volume Inputs */}
@@ -204,14 +182,14 @@ const NuSkinCalculator = () => {
               <div className="flex justify-between">
                 <span className="text-gray-600">Selling Bonus ({sellingBonus.percentage}%):</span>
                 <span className="font-medium">
-                  {currencySymbols[currency]}{(sellingBonus.amount * exchangeRate).toFixed(2)} {currency}
+                  {currencySymbols[currency]}{formatNumber(sellingBonus.amount * exchangeRate, currency === 'KRW' || currency === 'JPY' || currency === 'HUF' || currency === 'ISK' ? 0 : 2)} {currency}
                 </span>
               </div>
               
               <div className="flex justify-between">
                 <span className="text-gray-600">Referring Bonus ({referringBonus.percentage}%):</span>
                 <span className="font-medium">
-                  {currencySymbols[currency]}{(referringBonus.amount * exchangeRate).toFixed(2)} {currency}
+                  {currencySymbols[currency]}{formatNumber(referringBonus.amount * exchangeRate, currency === 'KRW' || currency === 'JPY' || currency === 'HUF' || currency === 'ISK' ? 0 : 2)} {currency}
                 </span>
               </div>
 
@@ -219,7 +197,7 @@ const NuSkinCalculator = () => {
                 <div className="flex justify-between">
                   <span className="text-lg font-medium">Estimated Final Amount:</span>
                   <span className="text-xl font-bold text-blue-600">
-                    {currencySymbols[currency]}{((sellingBonus.amount + referringBonus.amount) * exchangeRate).toFixed(2)} {currency}
+                    {currencySymbols[currency]}{formatNumber((sellingBonus.amount + referringBonus.amount) * exchangeRate, currency === 'KRW' || currency === 'JPY' || currency === 'HUF' || currency === 'ISK' ? 0 : 2)} {currency}
                   </span>
                 </div>
               </div>
