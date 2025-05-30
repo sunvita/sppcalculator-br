@@ -79,8 +79,6 @@ const NuSkinCalculator = () => {
     return 0;
   };
 
-  const showRetailBonus = true; // Removed unused setter
-
   const volumeOptions = [];
   for (let i = 0; i <= 2000; i += 250) {
     volumeOptions.push(i);
