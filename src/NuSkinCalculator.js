@@ -338,7 +338,7 @@ const NuSkinCalculator = () => {
       )}
 
       <div className="mb-3">
-        <label className="block text-gray-700 font-semibold mb-1">Select Your Status:</label>
+        <div className="h-6"></div>
         <div className="flex gap-4">
           <button 
             className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${status === 'BA' ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-gray-700 border border-gray-300 hover:bg-blue-50'}`}
