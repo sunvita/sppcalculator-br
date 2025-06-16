@@ -347,11 +347,13 @@ const NuSkinCalculator = () => {
             Brand Affiliate (BA)
           </button>
           <button 
-            className="flex-1 py-2 px-4 rounded-lg font-medium border border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed"
+            className="flex-1 py-2 px-4 rounded-lg font-medium bg-blue-50 text-blue-50 border-0 pointer-events-none opacity-0"
             disabled
             title="BR+ status is not available"
+            style={{ boxShadow: 'none' }}
+            aria-hidden="true"
           >
-            Brand Representative+ (BR+)
+            <span className="sr-only">Brand Representative+ (BR+)</span>
           </button>
         </div>
       </div>
@@ -397,7 +399,11 @@ const NuSkinCalculator = () => {
                 </div>
               )}
             </div>
+
           </div>
+            <div className="-mt-2 mb-4 p-3 bg-gray-50 border-t-0 border-l border-r border-b border-gray-200 rounded-b-md text-xs text-gray-600">
+              <p>On a monthly basis, approximately 21.6% of active Brand Affiliates generated sales volume and earned a bonus payment. Of those generating volume, 50% generated 309 points or less in DC-SV and no PRAC-SV. The top 10% of Brand Affiliates generated 1,730 points or more in DC-SV and 1,479 points or more in PRAC-SV.</p>
+            </div>
 
           <div className="mb-4">
             <div className="bg-white p-3 rounded-lg border border-blue-200 shadow-sm mb-3">
@@ -422,15 +428,26 @@ const NuSkinCalculator = () => {
                 {marketConfigs[marketSelection].showRetailBonus ? (
                   <div className="bg-blue-50 p-2 rounded-lg">
                     <span className="block text-gray-600 text-sm font-bold">Retail Bonus Potential:</span>
-                    <span className="block text-lg font-bold text-blue-700">
-                      {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15 * 0.2, 2)}
-                    </span>
-                    <div className="text-xs text-gray-600 mt-1 space-y-1">
-                      <div>
-                        <span className="font-medium">20% of Estimated 15% Retail Sales of DC-SV(Avg.):</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15 * 0.2, 2)}
+                    <div className="space-y-2 mt-2">
+                      <div className="bg-blue-50 p-2 rounded border-4 border-white">
+                        <div className="flex items-baseline flex-wrap">
+                          <span className="text-lg font-bold text-blue-700 whitespace-nowrap">
+                            {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15 * 0.2, 2)}
+                          </span>
+                          <span className="text-xs text-gray-600 ml-1">
+                            (assuming 15% of DC-SV sold at retail price)
+                          </span>
+                        </div>
                       </div>
-                      <div>
-                        <span className="font-medium">20% of Estimated 100% Retail Sales of DC-SV(90 Percentile):</span> {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 1.0 * 0.2, 2)}
+                      <div className="bg-blue-50 p-2 rounded border-4 border-white">
+                        <div className="flex items-baseline flex-wrap">
+                          <span className="text-lg font-bold text-blue-700 whitespace-nowrap">
+                            {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 1.0 * 0.2, 2)}
+                          </span>
+                          <span className="text-xs text-gray-600 ml-1">
+                            (assuming 100% of DC-SV sold at retail price)
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -441,6 +458,12 @@ const NuSkinCalculator = () => {
                   </div>
                 )}
               </div>
+            
+            </div>
+
+
+            <div className="-mt-2 mb-4 p-3 bg-gray-50 border-t-0 border-l border-r border-b border-gray-200 rounded-b-md text-xs text-gray-600">
+              <p>The average percentage of DC-SV sold to retail customers (as opposed to preferred members) was 15%. The top 10% of Brand Affiliates sold 100% to retail customers.</p>
             </div>
 
             <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-4 rounded-lg shadow-lg text-white">
@@ -454,6 +477,7 @@ const NuSkinCalculator = () => {
                 {marketConfigs[marketSelection].showRetailBonus && (
                   <span className="text-lg font-bold text-white ml-2 whitespace-nowrap">
                     + Retail Bonus Potential {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 0.15 * 0.2, 2)} (Avg.) or {currencySymbols[currency]}{formatNumber((sellingBonus.sales * exchangeRate) / 0.8 * 1.0 * 0.2, 2)} (90 Percentile)
+                
                   </span>
                 )}
               </div>
@@ -473,6 +497,11 @@ const NuSkinCalculator = () => {
           </div>
         </div>
       </div>
+      <div className="-mt-2 p-3 bg-gray-50 border-t-0 border-l border-r border-b border-gray-200 rounded-b-md text-xs text-gray-600">
+        <p>In 2024, the average sales compensation paid to US Active Brand Affiliates was $178.35.</p>
+        <p className="mt-1">Note that these figures do not represent a Brand Affiliate's profit, as they do not consider expenses incurred by a Brand Affiliate in the promotion of his/her business. On a monthly basis, an average of 21.6% of Active Brand Affiliates earned a sales compensation payment.</p>
+      </div>
+      
       <div className="mt-2 text-right text-gray-500 text-xs">
         <p>This calculator is based on the Nu Skin Sales Performance Plan.</p>
       </div>
