@@ -347,13 +347,11 @@ const NuSkinCalculator = () => {
             Brand Affiliate (BA)
           </button>
           <button 
-            className="flex-1 py-2 px-4 rounded-lg font-medium bg-blue-50 text-blue-50 border-0 pointer-events-none opacity-0"
+            className="flex-1 py-2 px-4 rounded-lg font-medium border border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed"
             disabled
             title="BR+ status is not available"
-            style={{ boxShadow: 'none' }}
-            aria-hidden="true"
           >
-            <span className="sr-only">Brand Representative+ (BR+)</span>
+            Brand Representative+ (BR+)
           </button>
         </div>
       </div>
